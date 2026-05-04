@@ -1,13 +1,24 @@
+let lastSavedText = "";
+
 async function saveText() {
   const text = document.getElementById("scratch").value;
 
   // don't save empty text
   if (text.trim() === "") return;
 
+  // don't save if it has no change
+  if (text === lastSavedText) {
+    console.log("skip save (no change)");
+    return;
+  }
+
   await fetch("/save", {
     method: "POST",
     body: text
   });
+
+  // log text if saved it successfully
+  lastSavedText = text;
 
   await loadSavedFile();
 }
