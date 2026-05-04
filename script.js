@@ -1,6 +1,9 @@
 async function saveText() {
   const text = document.getElementById("scratch").value;
 
+  // don't save empty text
+  if (text.trim() === "") return;
+
   await fetch("/save", {
     method: "POST",
     body: text
