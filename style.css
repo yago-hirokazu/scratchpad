@@ -1,0 +1,8 @@
+textarea {
+  width: 100%;
+  max-width: 800px;
+  height: 20vh;
+  font-family: monospace;
+  font-size: 14px;
+}
+
