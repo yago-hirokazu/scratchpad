@@ -1,3 +1,23 @@
+async function loadClipboard() {
+  try {
+    const text = await navigator.clipboard.readText();
+    document.getElementById("clipboard").value = text;
+  } catch (e) {
+    console.log("failed to read clipboard:", e);
+    alert("クリップボードを読み取れませんでした。ブラウザの権限を確認してください。");
+  }
+}
+
+async function saveClipboard() {
+  try {
+    const text = document.getElementById("clipboard").value;
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    console.log("failed to write clipboard:", e);
+    alert("クリップボードへ保存できませんでした。ブラウザの権限を確認してください。");
+  }
+}
+
 let lastSavedText = "";
 
 async function saveText() {
@@ -46,4 +66,7 @@ document.addEventListener("keydown", async function(event) {
 // automatic save at every 30 seconds
 setInterval(saveText, 30 * 1000);
 
-window.onload = loadSavedFile;
+window.onload = async function() {
+  await loadSavedFile();
+  await loadClipboard();
+}
