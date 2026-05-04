@@ -21,6 +21,14 @@ async function loadSavedFile() {
   }
 }
 
+// Save with "Ctrl+s"
+document.addEventListener("keydown", async function(event) {
+  if (event.ctrlKey && event.key === "s") {
+    event.preventDefault();
+    await saveText();
+  }
+});
+
 // automatic save at every 30 seconds
 setInterval(saveText, 30 * 1000);
 
