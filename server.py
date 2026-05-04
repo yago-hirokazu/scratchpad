@@ -31,4 +31,16 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(b"OK")
 
-HTTPServer(("localhost", 8000), Handler).serve_forever()
+
+if __name__ == "__main__":
+    import webbrowser
+
+    PORT = 8000
+    URL = f"http://localhost:{PORT}/textarea.html"
+
+    server = HTTPServer(("localhost", PORT), Handler)
+
+    webbrowser.open(URL)
+
+    print(f"Serving at {URL}")
+    server.serve_forever()
