@@ -1,0 +1,24 @@
+async function saveText() {
+  const text = document.getElementById("scratch").value;
+
+  await fetch("/save", {
+    method: "POST",
+    body: text
+  });
+
+  await loadSavedFile();
+}
+
+async function loadSavedFile() {
+  try {
+    const response = await fetch("scratch_file.txt");
+    if (!response.ok) return;
+
+    const text = await response.text();
+    document.getElementById("saved").value = text;
+  } catch (e) {
+    console.log("scratch_file.txt not found yet");
+  }
+}
+
+window.onload = loadSavedFile;
