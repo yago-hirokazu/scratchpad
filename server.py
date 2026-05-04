@@ -15,10 +15,17 @@ class Handler(SimpleHTTPRequestHandler):
 
         timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-        with SCRATCH_FILE.open("a", encoding="utf-8") as f:
-            f.write(f"\n===== {timestamp} =====\n")
-            f.write(text)
-            f.write("\n")
+        new_entry = f"\n===== {timestamp} =====\n{text}\n\n"
+
+        if not SCRATCH_FILE.exists():
+            SCRATCH_FILE.touch()
+            old_content = ""
+        else:
+            # 既存内容を読む（ファイルがあれば）
+            old_content = SCRATCH_FILE.read_text(encoding="utf-8")
+
+        # 先頭に新しい内容を追加して上書き
+        SCRATCH_FILE.write_text(new_entry + old_content, encoding="utf-8")
 
         self.send_response(200)
         self.end_headers()
