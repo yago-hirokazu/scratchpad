@@ -21,4 +21,7 @@ async function loadSavedFile() {
   }
 }
 
+// automatic save at every 30 seconds
+setInterval(saveText, 30 * 1000);
+
 window.onload = loadSavedFile;
